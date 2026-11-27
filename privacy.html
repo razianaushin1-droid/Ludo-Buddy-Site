@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#1c3a9e">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
@@ -25,6 +25,7 @@
   <nav aria-label="Main">
     <a href="./">Home</a>
     <a href="privacy.html">Privacy policy</a>
+    <a href="terms.html">Terms of use</a>
     <a href="delete-data.html">Delete my data</a>
   </nav>
 </header>
@@ -32,10 +33,10 @@
 <main class="wrap doc">
   <p class="label">Legal</p>
   <h1>Privacy policy</h1>
-  <p class="dim">Effective: October 13, 2026 · Applies to the Ludo Buddy game for Android (package <code>buddy.ludo.game</code>), including Ludo and Snakes &amp; Ladders, offline and online.</p>
+  <p class="dim">Effective: November 27, 2026 · Applies to the Ludo Buddy game for Android (package <code>buddy.ludo.game</code>), including Ludo and Snakes &amp; Ladders, offline and online.</p>
 
   <div class="note">
-    <strong>The short version.</strong> Offline games stay on your phone. If you play online, we store the name you choose, your moves and quick-chat emotes so the match works, and delete them 24 hours later. We use Google Firebase Analytics to see how the game is used, Firebase Crashlytics to find and fix crashes, and Google AdMob to show ads on the menus and after each finished match (never during play). Where the law requires it (for example in the EEA and UK) we ask for your consent first, and you can change your choice any time in <strong>Home → Privacy</strong>. We never ask for your real name, email, phone number, contacts or precise location, and we never sell your data.
+    <strong>The short version.</strong> Offline games stay on your phone. If you play online, we store the name you choose, your moves and quick-chat emotes so the match works, and delete them 24 hours later. If you use Friends, we keep your friend code, your friends list and when you were last online, so friends can see you and invite you. Finished online matches add points next to your display name on the leaderboard. Ludo Buddy has <strong>no ads</strong> and never collects your advertising ID. We use Google Firebase Analytics to see how the game is used and Firebase Crashlytics to find and fix crashes; you can turn both off any time in <strong>Home → More → Share usage &amp; crash data</strong>. We never ask for your real name, email, phone number, contacts or precise location, and we never sell your data.
   </div>
 
   <h2>1. Who we are</h2>
@@ -58,19 +59,40 @@
   </div>
 
   <h2>3. Online play</h2>
-  <p>Only if you use <strong>Play Online</strong> (Quick Match, Create Room or Join with a code). We use Google Firebase (Authentication, Cloud Firestore and Cloud Functions) to run online matches.</p>
+  <p>Only if you use <strong>Play Online</strong> (Quick Match, Create Room or Join a Room with Code). We use Google Firebase (Authentication, Cloud Firestore and Cloud Functions) to run online matches.</p>
   <div class="table-scroll">
   <table>
     <thead><tr><th>What</th><th>Why</th></tr></thead>
     <tbody>
       <tr><td>A random player ID</td><td>Firebase Anonymous Authentication creates a random ID so the server knows which seat is yours. It isn't linked to your Google account, email or phone number.</td></tr>
       <tr><td>The display name you type (up to 12 characters)</td><td>Shown to the other players in your room. Use a nickname; don't use your real full name.</td></tr>
+      <tr><td>The cartoon avatar you pick (a number for one of the drawn animal faces in the app, never a photo)</td><td>Shown next to your name to the other players in your room, to your friends and on the leaderboard.</td></tr>
       <tr><td>Room and match data</td><td>Room code, seats, whether each player is connected, dice rolls, moves, game state and timestamps, so every player sees the same game and nobody can cheat.</td></tr>
+      <tr><td>Connection heartbeat</td><td>While a room is open, the app sends a signal every few seconds with the server time. If it stops, a computer player covers your turns until you're back, so others aren't kept waiting.</td></tr>
       <tr><td>Quick-chat emotes</td><td>The predefined emotes you send (for example 👏 "Good game") and the display name they came from. There is no free-text chat.</td></tr>
       <tr><td>Reports</td><td>If you report a player: your player ID, their player ID, the room and the time, so we can review abuse.</td></tr>
     </tbody>
   </table>
   </div>
+  <h3>Friends (optional)</h3>
+  <p>Only if you open <strong>Play Online → Friends</strong> or tap <strong>Add friend</strong> on a player.</p>
+  <div class="table-scroll">
+  <table>
+    <thead><tr><th>What</th><th>Why</th></tr></thead>
+    <tbody>
+      <tr><td>Your friend code and display name</td><td>A random 6-character code that others type to send you a friend request.</td></tr>
+      <tr><td>Your friends list and requests</td><td>Who you are friends with and pending requests, by their random player ID and display name. Nobody becomes your friend unless you accept.</td></tr>
+      <tr><td>Online status</td><td>When the app was last open and whether you are in an online match, so your friends see "Online", "In a match" or "Seen 5 minutes ago". Updated about once a minute while the app is on screen.</td></tr>
+      <tr><td>Notification token</td><td>A Firebase Cloud Messaging token for your device, so friends' game invites and friend requests can reach you as notifications. Only our server can read it.</td></tr>
+      <tr><td>Invites</td><td>When a friend invites you to a room: who was invited and whether they joined or declined, stored on that room.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Any signed-in player who knows your player ID can see your display name and online status. You can remove a friend, decline requests, turn off notifications in Android settings, or delete your friend code and friends list any time with <strong>Friends → Delete my friend code and friends</strong>.</p>
+
+  <h3>Leaderboard</h3>
+  <p>When an online match ends, our server gives each player still in the match points for where they finished and adds them to this week's leaderboard and the all-time leaderboard. Each leaderboard row holds your random player ID, the display name and avatar you used in that match, your points, wins and matches played, and when it last changed. Any signed-in player can see the leaderboards. Games against the computer and Pass &amp; Play never leave your phone and are not on the leaderboard.</p>
+
   <p>When you share an invite, the link contains your 4-letter room code, so anyone you send it to can join that room until it closes. Other players in your room can see your display name, your moves and the emotes you send. You can mute any player (on your phone only) or report them by tapping their card during a match.</p>
 
   <h2>4. Analytics</h2>
@@ -80,7 +102,7 @@
     <li>Which screens are opened.</li>
     <li>Matches started, finished or quit: which game (Ludo or Snakes &amp; Ladders), the mode (vs computer, pass &amp; play or online), the number of players and computer players, how long the match lasted, and whether you won.</li>
     <li>Online actions (quick match, create room, join room), which emote was sent, the board style you picked, and taps on Share and Rate.</li>
-    <li>Shop and rewards: opening the shop, starting or completing the "Remove ads" purchase (product name only), which board you unlocked with a video or coins, and daily reward claims (day number and coins).</li>
+    <li>Purchases and rewards: opening the Premium Pack, starting or completing its purchase (product name only), which dice style and lobby style you picked, which board you unlocked with coins, and daily reward claims (day number and coins).</li>
     <li>Social: sharing an invite, opening an invite link (whether it came from a link or after install), and rematches. Never the room code.</li>
     <li>Starting and finishing the tutorial.</li>
   </ul>
@@ -91,48 +113,40 @@
   <h3>Crash reports</h3>
   <p>If the app crashes or hits an unexpected error, <strong>Firebase Crashlytics</strong> sends us a crash report so we can fix it. A report contains the technical details of the error (a stack trace), device model, Android version, app version, free memory and disk space, the random Firebase installation ID, and which screen, game and mode you were in (for example "Snakes &amp; Ladders, vs computer"). It never contains player names, room codes, chat or anything you type.</p>
   <h3>Never collected</h3>
-  <p>Player names or display names, room codes, player IDs, your contacts, your precise location, or anything you type. Our analytics events never include the advertising ID.</p>
+  <p>Player names or display names, room codes, player IDs, your contacts, your precise location, anything you type, or your device's advertising ID. The app switches off advertising-ID collection in Firebase and removes the advertising-ID permissions.</p>
 
-  <h2>5. Advertising</h2>
-  <p>Ludo Buddy is free and is supported by ads from <strong>Google AdMob</strong>. Ads only appear in these places:</p>
-  <ul>
-    <li><strong>Banner ads</strong> at the bottom of the menu screens: Home, player setup ("Who's playing?"), Play Online, the online waiting room, and Your stats.</li>
-    <li><strong>Full-screen ads</strong> after a finished match (against the computer, pass &amp; play or online), when you leave the results screen to go back to the menu or start a rematch. They are limited in frequency, so quick back-to-back matches don't each show one. Never during a match, and never when you quit a match early.</li>
-    <li><strong>Rewarded videos</strong>, only when you choose to watch one: to unlock a board style, or to double your daily reward coins. They never play on their own. Rewards are cosmetic or in-game coins, which have no money value and can't be bought or cashed out.</li>
-  </ul>
-  <p>Ads are <strong>never shown during play</strong>: the board, dice, moves, online matches and the results screen are always ad-free. Ads are only requested after the consent step described in section 6.</p>
-  <p>If you buy <strong>Remove ads</strong>, no ads of any kind are loaded or shown, including banners and full-screen ads, and every board is unlocked, so there are no videos to watch either.</p>
-  <p>To show, measure and limit ads and to prevent fraud, Google may collect your device's <strong>advertising ID</strong>, IP address (and an approximate location derived from it), device and app information, and how you interact with ads. Whether ads are personalised depends on your consent and settings. Learn more in <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites or apps that use its services</a>.</p>
-  <p>You can reset or delete your advertising ID, or opt out of personalised ads, in Android <strong>Settings → Privacy → Ads</strong> (or <strong>Google → Ads</strong> on some devices).</p>
-
+  <h2>5. No ads, one optional purchase</h2>
+  <p>Ludo Buddy shows <strong>no ads of any kind</strong>: no banners, no full-screen ads and no videos. It contains no advertising SDK and never collects your advertising ID.</p>
   <h3>Purchases</h3>
-  <p>The optional one-time <strong>Remove ads</strong> purchase is sold and processed by <strong>Google Play</strong>. We never see your payment details. The app only receives the purchase status from Google Play (whether you own it) and remembers it on your phone, so it stays ad-free even offline. Firebase Analytics may automatically record the purchase (product, price and currency) for our sales reports. Google's handling of payment data is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+  <p>The optional one-time <strong>Premium Pack</strong> is sold and processed by <strong>Google Play</strong>. We never see your payment details. The app only receives the purchase status from Google Play (whether you own it) and remembers it on your phone, so it keeps working offline. Firebase Analytics may automatically record the purchase (product, price and currency) for our sales reports. Google's handling of payment data is described in the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+  <p>Coins are earned by playing and from daily rewards. They can't be bought, sold or exchanged for money.</p>
 
-  <h2>6. Your consent choices</h2>
-  <p>If you're in a region where consent is required (such as the EEA, the UK or Switzerland), we show Google's consent form the first time you open the app. Until you answer, analytics and ad storage stay switched off. If you decline, ads are not requested and analytics stays limited to the basic, cookieless signals described in <a href="https://support.google.com/analytics/answer/9976101">Google's consent mode</a>.</p>
-  <p>You can change your choice at any time in <strong>Home → Privacy → Ad &amp; analytics choices</strong>.</p>
+  <h2>6. Your choices about analytics and crash reports</h2>
+  <p>Analytics and crash reports are on when you first install the app. You can turn both off at any time in <strong>Home → More → Share usage &amp; crash data</strong>. When it's off, the app stops sending analytics events and crash reports from this phone. Turning it off doesn't affect online play, which needs the data described in section 3 to work.</p>
 
   <h2>7. Permissions</h2>
   <div class="table-scroll">
   <table>
     <thead><tr><th>Permission</th><th>Used for</th></tr></thead>
     <tbody>
-      <tr><td>Internet, network state</td><td>Online play, ads and analytics. Offline games work without a connection.</td></tr>
-      <tr><td>Billing</td><td>The optional "Remove ads" purchase through Google Play.</td></tr>
-      <tr><td>Advertising ID (including Android's ad-services permissions)</td><td>Added by the Google Mobile Ads SDK to show and measure ads, subject to your consent and device settings.</td></tr>
-      <tr><td>Wake lock, foreground service, install referrer, Google services</td><td>Added by Google's Firebase and Ads libraries so they can send data reliably and attribute where the app was installed from. The game itself doesn't use them.</td></tr>
+      <tr><td>Internet, network state</td><td>Online play, purchases, analytics and crash reports. Offline games work without a connection.</td></tr>
+      <tr><td>Billing</td><td>The optional Premium Pack purchase through Google Play.</td></tr>
+      <tr><td>Notifications</td><td>Friend invites and friend requests. Asked for when you first open Friends (Android 13 and later); you can say no.</td></tr>
+      <tr><td>Wake lock, install referrer, Google services</td><td>Added by Google's Firebase libraries so they can send data reliably, deliver invites and attribute where the app was installed from. The game itself doesn't use them.</td></tr>
     </tbody>
   </table>
   </div>
-  <p>Ludo Buddy does not request access to your location, contacts, camera, microphone, photos or files.</p>
+  <p>Ludo Buddy does not request access to your location, contacts, camera, microphone, photos or files, and does not use the advertising ID.</p>
 
   <h2>8. Sharing</h2>
-  <p>We do not sell, rent or trade your data, and we do not share it with data brokers. Data is processed by the service providers named above, Google Firebase, Google AdMob and Google Play, to provide the features described here, or disclosed when required by law. Google processes Firebase data on our behalf under the <a href="https://firebase.google.com/terms/data-processing-terms">Firebase data processing terms</a>; see also <a href="https://firebase.google.com/support/privacy">Privacy and security in Firebase</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
+  <p>We do not sell, rent or trade your data, and we do not share it with data brokers. Data is processed by the service providers named above, Google Firebase and Google Play, to provide the features described here, or disclosed when required by law. Google processes Firebase data on our behalf under the <a href="https://firebase.google.com/terms/data-processing-terms">Firebase data processing terms</a>; see also <a href="https://firebase.google.com/support/privacy">Privacy and security in Firebase</a> and the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>.</p>
 
   <h2>9. How long we keep data</h2>
   <ul>
     <li><strong>Data on your phone:</strong> until you clear the app's storage or uninstall it.</li>
     <li><strong>Online rooms, matches and emotes:</strong> deleted automatically 24 hours after the room is created.</li>
+    <li><strong>Friend code, friends list, online status and notification token:</strong> until you delete them in Friends, or automatically after 12 months without opening the app.</li>
+    <li><strong>Leaderboards:</strong> each weekly leaderboard is deleted 8 weeks after that week; your all-time row is deleted after 12 months without an online match. <strong>Friends → Delete my friend code and friends</strong> also removes you from the leaderboards.</li>
     <li><strong>Reports:</strong> kept up to 12 months for safety reviews, then deleted automatically.</li>
     <li><strong>Analytics events:</strong> kept in Firebase for up to 2 months, then deleted automatically. Aggregated reports that can't identify an installation may be kept longer.</li>
     <li><strong>Crash reports:</strong> kept in Firebase Crashlytics for up to 90 days, then deleted automatically.</li>
@@ -142,9 +156,9 @@
 
   <h2>10. Your rights and choices</h2>
   <ul>
-    <li><strong>Change consent:</strong> Home → Privacy → Ad &amp; analytics choices (where consent applies).</li>
+    <li><strong>Turn off analytics and crash reports:</strong> Home → More → Share usage &amp; crash data.</li>
     <li><strong>Delete local data:</strong> Android Settings → Apps → Ludo Buddy → Storage → Clear storage, or uninstall.</li>
-    <li><strong>Delete collected data:</strong> use the <a href="delete-data.html">data deletion page</a>. In the app, <strong>Home → Privacy → Copy my IDs</strong> copies the IDs we need to find your data. We delete it within 30 days.</li>
+    <li><strong>Delete collected data:</strong> use the <a href="delete-data.html">data deletion page</a>. In the app, <strong>Home → More → Copy my IDs</strong> copies the IDs we need to find your data. We delete it within 30 days.</li>
     <li><strong>Access, correction, objection:</strong> depending on where you live (for example under the GDPR, UK GDPR or CCPA/CPRA), you may have further rights, including to complain to your local data-protection authority. Email us and we'll respond within 30 days.</li>
   </ul>
 
@@ -169,6 +183,7 @@
   <span class="links">
     <a href="./">Home</a>
     <a href="privacy.html">Privacy policy</a>
+    <a href="terms.html">Terms of use</a>
     <a href="delete-data.html">Delete my data</a>
     <a href="mailto:lunarsprintapps@gmail.com">Contact</a>
   </span>

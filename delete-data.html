@@ -8,7 +8,7 @@
   <meta name="theme-color" content="#1c3a9e">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
@@ -25,6 +25,7 @@
   <nav aria-label="Main">
     <a href="./">Home</a>
     <a href="privacy.html">Privacy policy</a>
+    <a href="terms.html">Terms of use</a>
     <a href="delete-data.html">Delete my data</a>
   </nav>
 </header>
@@ -45,6 +46,8 @@
   <h2>2. Data we hold</h2>
   <ul>
     <li><strong>Online matches</strong> (display name, moves, emotes): deleted automatically 24 hours after each room is created, so there's usually nothing left to delete.</li>
+    <li><strong>Friends</strong> (friend code, friends list, online status, notification token): delete them yourself any time in the app with <strong>Play Online → Friends → Delete my friend code and friends</strong>, or ask us below.</li>
+    <li><strong>Leaderboard</strong> (display name, points, wins, matches played): the same button also removes your leaderboard rows, or ask us below. Weekly leaderboards are deleted after 8 weeks, and your all-time row after 12 months without an online match.</li>
     <li><strong>Your anonymous player ID</strong> (if you played online) and any <strong>reports</strong> you made or that were made about you (kept up to 12 months).</li>
     <li><strong>Analytics</strong> linked to a random ID for your installation, deleted automatically after 2 months.</li>
   </ul>
@@ -55,14 +58,14 @@
     <li>Tap <strong>Copy my IDs</strong> and paste them below.</li>
   </ol>
   <p class="dim">Already uninstalled? Send the request anyway. Without IDs we can't find analytics or player records, but they expire on their own as described above, and we'll delete any emails we hold from you.</p>
-  <p class="dim">Ad data is handled by Google. To reset or delete your advertising ID, open Android Settings → Privacy → Ads. To manage data Google holds about you, visit your <a href="https://myaccount.google.com/data-and-privacy">Google Account</a>.</p>
+  <p class="dim">Ludo Buddy has no ads and never collects your advertising ID. To stop analytics and crash reports from this phone, turn off <strong>Home → More → Share usage &amp; crash data</strong>. To manage data Google holds about you, visit your <a href="https://myaccount.google.com/data-and-privacy">Google Account</a>.</p>
 
   <h2>3. Request deletion</h2>
   <form id="deletion" novalidate>
     <label class="field">Your email (so we can confirm)
       <input id="email" type="email" autocomplete="email" required>
     </label>
-    <label class="field">Your IDs (from Home → Privacy → Copy my IDs)
+    <label class="field">Your IDs (from Home → More → Copy my IDs)
       <textarea id="ids" placeholder="Analytics ID: …&#10;Online player ID: …"></textarea>
     </label>
     <div>
@@ -90,6 +93,7 @@
   <span class="links">
     <a href="./">Home</a>
     <a href="privacy.html">Privacy policy</a>
+    <a href="terms.html">Terms of use</a>
     <a href="delete-data.html">Delete my data</a>
     <a href="mailto:lunarsprintapps@gmail.com">Contact</a>
   </span>
