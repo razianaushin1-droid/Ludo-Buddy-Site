@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Delete My Data — Ludo Buddy</title>
-  <meta name="description" content="How to delete your Ludo Buddy data, and request deletion of data we hold.">
+  <title>Delete My Data — Ludo Tribe</title>
+  <meta name="description" content="How to delete your Ludo Tribe data, and request deletion of data we hold.">
   <meta name="theme-color" content="#1c3a9e">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@
       <circle cx="15" cy="15" r="3" fill="#1b2340"/>
       <circle cx="9" cy="21" r="3" fill="#2b7de0"/><circle cx="21" cy="21" r="3" fill="#f7c21c"/>
     </svg>
-    LUDO <span class="buddy">BUDDY</span>
+    LUDO <span class="buddy">TRIBE</span>
   </a>
   <nav aria-label="Main">
     <a href="./">Home</a>
@@ -31,15 +31,15 @@
 </header>
 
 <main class="wrap doc">
-  <p class="label">Ludo Buddy · buddy.ludo.game</p>
+  <p class="label">Ludo Tribe · buddy.ludo.game</p>
   <h1>Delete my data</h1>
-  <p>Ludo Buddy doesn't use accounts, so there's no account to close. This page explains how to delete what's on your phone and how to ask us to delete the little we hold. You don't need the app installed to make a request.</p>
+  <p>Ludo Tribe doesn't use accounts, so there's no account to close. This page explains how to delete what's on your phone and how to ask us to delete the little we hold. You don't need the app installed to make a request.</p>
 
   <h2>1. Data on your phone</h2>
   <p>Your board style, sound setting and tutorial progress are stored only on your device. To delete them:</p>
   <ul>
-    <li>Android Settings → Apps → Ludo Buddy → Storage → <strong>Clear storage</strong>, or</li>
-    <li>uninstall Ludo Buddy.</li>
+    <li>Android Settings → Apps → Ludo Tribe → Storage → <strong>Clear storage</strong>, or</li>
+    <li>uninstall Ludo Tribe.</li>
   </ul>
   <p>We can't see or delete this data for you, because it never reaches us.</p>
 
@@ -53,12 +53,12 @@
   </ul>
   <p>None of this is linked to your name, email or Google account, so we need your IDs to find it:</p>
   <ol>
-    <li>Open Ludo Buddy.</li>
+    <li>Open Ludo Tribe.</li>
     <li>On the home screen, tap <strong>Privacy</strong>.</li>
     <li>Tap <strong>Copy my IDs</strong> and paste them below.</li>
   </ol>
   <p class="dim">Already uninstalled? Send the request anyway. Without IDs we can't find analytics or player records, but they expire on their own as described above, and we'll delete any emails we hold from you.</p>
-  <p class="dim">Ludo Buddy has no ads and never collects your advertising ID. To stop analytics and crash reports from this phone, turn off <strong>Home → More → Share usage &amp; crash data</strong>. To manage data Google holds about you, visit your <a href="https://myaccount.google.com/data-and-privacy">Google Account</a>.</p>
+  <p class="dim">Ludo Tribe has no ads and never collects your advertising ID. To stop analytics and crash reports from this phone, turn off <strong>Home → More → Share usage &amp; crash data</strong>. To manage data Google holds about you, visit your <a href="https://myaccount.google.com/data-and-privacy">Google Account</a>.</p>
 
   <h2>3. Request deletion</h2>
   <form id="deletion" novalidate>
@@ -89,7 +89,7 @@
 </main>
 
 <footer class="wrap">
-  <span>© 2026 Ludo Buddy by LunarSprint</span>
+  <span>© 2026 Ludo Tribe by LunarSprint</span>
   <span class="links">
     <a href="./">Home</a>
     <a href="privacy.html">Privacy policy</a>
@@ -122,7 +122,7 @@
     if (!document.getElementById("confirm").checked) { status.textContent = "Please tick the confirmation box."; return; }
 
     const request = {
-      app: "Ludo Buddy (buddy.ludo.game)",
+      app: "Ludo Tribe (buddy.ludo.game)",
       email, ids: ids || "(not provided)", delete: scope, message,
       submitted: new Date().toISOString(),
     };
@@ -145,7 +145,7 @@
     }
 
     const body = [
-      "Please delete my Ludo Buddy data.", "",
+      "Please delete my Ludo Tribe data.", "",
       "App: " + request.app,
       "Reply-to email: " + email,
       "Delete: " + scope.join(", "),
@@ -153,7 +153,7 @@
       message ? "\nNotes: " + message : "",
     ].join("\n");
     location.href = "mailto:" + CONTACT_EMAIL +
-      "?subject=" + encodeURIComponent("Ludo Buddy data deletion request") +
+      "?subject=" + encodeURIComponent("Ludo Tribe data deletion request") +
       "&body=" + encodeURIComponent(body);
     status.textContent = "Your email app should open with the request filled in. Just press send.";
   });
